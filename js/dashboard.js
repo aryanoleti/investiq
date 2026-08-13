@@ -3,24 +3,121 @@
    ============================================================ */
 import { boot, qs, qsa, icon, wireDemoButtons, initReveal, initProgressBars } from "./app.js";
 import { lineChart, donutChart } from "./charts.js";
-import { portfolio, reasoningScores, adminSimulations } from "./data.js";
+import { portfolio, adminSimulations } from "./data.js";
+import { allLessons, levelMeta, lessonsForLevel, totals } from "./curriculum.js";
+import { isDone, countDone, levelPercent, lessonPercent, getLesson, skillScore, nextLesson } from "./progress.js";
 
 boot();
 qsa("[data-icon]").forEach((n) => (n.innerHTML = icon(n.dataset.icon, 22)));
 
+/* ---------- Real learning progress ---------- */
+function currentLevel() {
+  for (const lvl of levelMeta) {
+    if (!lvl.written) continue;
+    const items = lessonsForLevel(lvl.n);
+    if (items.some((l) => !isDone(l.id))) return lvl;
+  }
+  return levelMeta[2];
+}
+
+function paintLearning() {
+  const lvl = currentLevel();
+  const items = lessonsForLevel(lvl.n);
+  const pct = levelPercent(items);
+  const s = skillScore(allLessons);
+  const next = nextLesson(allLessons);
+
+  qs("#levelTitle").textContent = `Level ${lvl.n} — ${lvl.title}`;
+  qs("#levelDesc").textContent = lvl.desc;
+  qs("#levelBadge").textContent = `${pct}% complete`;
+  qs("#levelBar").style.width = pct + "%";
+  qs("#levelCount").textContent = `${countDone(items)} of ${items.length} lessons in this level`;
+
+  const cont = qs("#continueBlock");
+  if (next) {
+    const inLesson = lessonPercent(next.id, next.steps.length);
+    const started = getLesson(next.id).step > 0;
+    cont.innerHTML = `
+      <span class="icon-chip" style="margin:0;background:var(--primary);color:#fff">${icon("play", 22)}</span>
+      <div style="flex:1;min-width:220px">
+        <p style="margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
+          ${started ? "Continue learning" : "Up next"}
+        </p>
+        <p style="margin:2px 0 8px;font-size:1.15rem;font-weight:700">${next.title}</p>
+        <div class="progress" style="max-width:340px"><div class="progress-fill" style="width:${inLesson}%"></div></div>
+        <p style="margin:6px 0 0;font-size:.84rem;color:var(--text-2)">
+          ${next.mins} min${started ? ` · ${inLesson}% complete` : ""}
+        </p>
+      </div>
+      <a class="btn btn-primary" href="lesson.html#${next.id}">${started ? "Resume" : "Start"}</a>`;
+  } else {
+    cont.innerHTML = `
+      <span class="icon-chip mint" style="margin:0">${icon("award", 22)}</span>
+      <div style="flex:1;min-width:220px">
+        <p style="margin:0;font-size:1.1rem;font-weight:700">All ${totals.lessons} written lessons complete</p>
+        <p style="margin:4px 0 0;font-size:.88rem;color:var(--text-2)">Levels 4–7 are still being written.</p>
+      </div>
+      <a class="btn btn-secondary" href="simulator.html">Practise</a>`;
+  }
+
+  /* Skill score is earned, not asserted */
+  qs("#skillValue").textContent = s.score;
+  qs("#skillSub").textContent = s.answered
+    ? `${s.done} of ${s.total} lessons · ${s.correct}/${s.answered} questions correct`
+    : "Complete lessons and answer questions to build this";
+
+  qs("#skillBars").innerHTML = [
+    { label: "Lessons completed", value: Math.round((s.done / s.total) * 100) },
+    { label: "Question accuracy", value: s.answered ? s.accuracy : 0 },
+    { label: "Level 1 — Foundations", value: levelPercent(lessonsForLevel(1)) },
+    { label: "Level 2 — Companies", value: levelPercent(lessonsForLevel(2)) },
+    { label: "Level 3 — Ratios", value: levelPercent(lessonsForLevel(3)) },
+  ]
+    .map(
+      (m) => `
+    <div class="metric-row" style="margin-bottom:14px">
+      <div class="metric-top" style="font-size:.86rem"><span>${m.label}</span><span class="val">${m.value}%</span></div>
+      <div class="progress"><div class="progress-fill" data-progress="${m.value}"></div></div>
+    </div>`
+    )
+    .join("");
+
+  paintAchievements(s);
+  initProgressBars();
+}
+
+/* Achievements unlock from real progress */
+function paintAchievements(s) {
+  const list = [
+    { title: "First lesson finished", sub: "Completed any lesson", icon: "play", got: s.done >= 1 },
+    { title: "Financial Foundations", sub: "All 5 Level 1 lessons", icon: "award", got: levelPercent(lessonsForLevel(1)) === 100 },
+    { title: "Understanding Companies", sub: "All 4 Level 2 lessons", icon: "book", got: levelPercent(lessonsForLevel(2)) === 100 },
+    { title: "Reading the Numbers", sub: "All 6 Level 3 lessons", icon: "chart", got: levelPercent(lessonsForLevel(3)) === 100 },
+    { title: "Sharp reasoning", sub: "80%+ accuracy over 5+ questions", icon: "brain", got: s.answered >= 5 && s.accuracy >= 80 },
+  ];
+
+  qs("#achievements").innerHTML = list
+    .map(
+      (a) => `
+    <div class="achievement" style="${a.got ? "" : "opacity:.5"}">
+      <span class="ach-icon" style="${a.got ? "" : "background:var(--surface-2);color:var(--text-3)"}">
+        ${a.got ? icon(a.icon, 19) : icon("lock", 17)}
+      </span>
+      <div style="flex:1">
+        <p style="margin:0;font-weight:600;font-size:.94rem">${a.title}</p>
+        <p style="margin:0;font-size:.82rem;color:var(--text-3)">${a.sub}</p>
+      </div>
+      ${a.got ? `<span class="badge up">Earned</span>` : ""}
+    </div>`
+    )
+    .join("");
+}
+
+paintLearning();
+document.addEventListener("investiq:progress", paintLearning);
+
 const seriesColor = (i) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--series-${i}`).trim();
-
-/* ---------- Skill breakdown ---------- */
-qs("#skillBars").innerHTML = reasoningScores
-  .map(
-    (m) => `
-  <div class="metric-row" style="margin-bottom:14px">
-    <div class="metric-top" style="font-size:.86rem"><span>${m.label}</span><span class="val">${m.value}</span></div>
-    <div class="progress"><div class="progress-fill" data-progress="${m.value}"></div></div>
-  </div>`
-  )
-  .join("");
 
 /* ---------- Portfolio chart ---------- */
 lineChart(qs("#dashChart"), {
@@ -41,27 +138,6 @@ const paintLegend = () => {
 };
 paintLegend();
 document.addEventListener("investiq:themechange", () => setTimeout(paintLegend, 60));
-
-/* ---------- Achievements ---------- */
-const achievements = [
-  { title: "Financial Foundations", sub: "Level 1 completed · 5 lessons", icon: "award" },
-  { title: "First Company Analysis", sub: "Analyzed Nova Energy end to end", icon: "flask" },
-  { title: "Built First Portfolio", sub: "Allocated ₹10,00,000 of simulated money", icon: "layers" },
-  { title: "Held Through a Drawdown", sub: "Did not sell during a −5.8% simulated shock", icon: "shield" },
-];
-
-qs("#achievements").innerHTML = achievements
-  .map(
-    (a) => `
-  <div class="achievement">
-    <span class="ach-icon">${icon(a.icon, 19)}</span>
-    <div>
-      <p style="margin:0;font-weight:600;font-size:.94rem">${a.title}</p>
-      <p style="margin:0;font-size:.82rem;color:var(--text-3)">${a.sub}</p>
-    </div>
-  </div>`
-  )
-  .join("");
 
 /* ---------- Upcoming events ---------- */
 qs("#upcomingList").innerHTML = adminSimulations.upcoming

@@ -20,9 +20,12 @@
 
     <div class="page-head">
       <div>
-        <p class="eyebrow">Demo account</p>
-        <h1>Welcome back, Alex.</h1>
-        <p class="sub">12-day learning streak · Level 3 of 7 · Simulation running</p>
+        <p class="eyebrow">Your dashboard</p>
+        <h1>Welcome back.</h1>
+        <p class="sub">
+          Learning progress below is yours, stored in this browser. The portfolio is a
+          shared simulation with fictional companies.
+        </p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-secondary" href="simulator.html">Open simulator</a>
@@ -33,40 +36,29 @@
     <div class="dash-grid">
 
       <!-- Current level -->
-      <section class="card col-8 reveal" aria-labelledby="level-title">
+      <section class="card col-8 reveal" aria-labelledby="levelTitle">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
           <div>
             <p class="kpi-label">Current level</p>
-            <h2 id="level-title" style="margin:4px 0 0;font-size:1.4rem">Level 3 — Reading the Numbers</h2>
-            <p style="margin:6px 0 0;color:var(--text-2)">P/E, EPS, ROE, debt-to-equity and other financial ratios.</p>
+            <h2 id="levelTitle" style="margin:4px 0 0;font-size:1.4rem">Level 1 — Financial Foundations</h2>
+            <p id="levelDesc" style="margin:6px 0 0;color:var(--text-2)"></p>
           </div>
-          <span class="badge primary">68% complete</span>
+          <span class="badge primary" id="levelBadge">0% complete</span>
         </div>
-        <div class="progress" style="margin-top:18px"><div class="progress-fill" data-progress="68"></div></div>
+        <div class="progress" style="margin-top:18px"><div class="progress-fill" id="levelBar" style="width:0"></div></div>
+        <p style="margin:8px 0 0;font-size:.84rem;color:var(--text-3)" id="levelCount"></p>
 
-        <div class="card" style="margin-top:22px;background:var(--surface-2);box-shadow:none;
-                    display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-          <span class="icon-chip" data-icon="play" style="margin:0;background:var(--primary);color:#fff"></span>
-          <div style="flex:1;min-width:220px">
-            <p style="margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
-              Continue learning
-            </p>
-            <p style="margin:2px 0 8px;font-size:1.15rem;font-weight:700">Understanding P/E Ratios</p>
-            <div class="progress" style="max-width:340px"><div class="progress-fill" data-progress="72"></div></div>
-            <p style="margin:6px 0 0;font-size:.84rem;color:var(--text-2)">Progress: 72%</p>
-          </div>
-          <button class="btn btn-primary" type="button"
-                  data-demo="Lesson player is not part of this static prototype.">Continue</button>
-        </div>
+        <div class="card" id="continueBlock" style="margin-top:22px;background:var(--surface-2);box-shadow:none;
+                    display:flex;gap:18px;align-items:center;flex-wrap:wrap"></div>
       </section>
 
       <!-- Skill score -->
       <section class="card col-4 reveal reveal-d1" aria-labelledby="skill-title">
         <p class="kpi-label">Skill score</p>
         <h2 id="skill-title" style="margin:2px 0 0;font-size:2.6rem;letter-spacing:-.03em">
-          <span data-count="82">82</span><span style="font-size:1.2rem;color:var(--text-3)">/100</span>
+          <span id="skillValue">0</span><span style="font-size:1.2rem;color:var(--text-3)">/100</span>
         </h2>
-        <p style="margin:4px 0 16px;color:var(--text-2);font-size:.9rem">Up 6 points this month</p>
+        <p style="margin:4px 0 16px;color:var(--text-2);font-size:.9rem" id="skillSub"></p>
         <div id="skillBars"></div>
       </section>
 
@@ -114,7 +106,8 @@
 
       <!-- Achievements -->
       <section class="card col-4 reveal reveal-d1" aria-labelledby="ach-title">
-        <h2 id="ach-title" style="margin:0 0 6px;font-size:1.05rem">Recent achievements</h2>
+        <h2 id="ach-title" style="margin:0 0 2px;font-size:1.05rem">Achievements</h2>
+        <p style="color:var(--text-3);font-size:.83rem;margin:0 0 8px">Earned by finishing real lessons.</p>
         <div id="achievements"></div>
       </section>
 

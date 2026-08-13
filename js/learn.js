@@ -1,92 +1,172 @@
 /* ============================================================
    InvestIQ — Learn page
+   Everything on this page reflects real, locally-stored progress.
    ============================================================ */
-import { boot, qs, qsa, icon, toast, initProgressBars, initReveal } from "./app.js";
-import { levels, lessons, glossary } from "./data.js";
+import { boot, qs, qsa, icon, toast, initProgressBars, initReveal, countUp } from "./app.js";
+import { allLessons, levelMeta, lessonsForLevel, totals } from "./curriculum.js";
+import {
+  isDone, lessonPercent, getLesson, levelPercent, countDone,
+  skillScore, nextLesson, resetAll, hasAnyProgress,
+} from "./progress.js";
+import { glossary } from "./data.js";
 
 boot({ active: "Learn" });
 qsa("[data-icon]").forEach((n) => (n.innerHTML = icon(n.dataset.icon, 22)));
 
-const stateLabel = { done: "Completed", active: "In progress", locked: "Locked" };
+/* ---------- Header stats ---------- */
+function paintSummary() {
+  const s = skillScore(allLessons);
+  const pct = Math.round((s.done / s.total) * 100);
 
-qs("#levelList").innerHTML = levels
-  .map((l) => {
-    const items = lessons[l.n] || [];
-    const doneCount = items.filter((i) => i.done).length;
-    const open = l.state === "active";
-    return `
-    <article class="card level-row ${l.state} reveal" style="display:block">
-      <button class="lvl-toggle" type="button" aria-expanded="${open}" aria-controls="lvl-${l.n}"
-              style="all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:20px;
-                     align-items:center;width:100%;box-sizing:border-box">
-        <span class="level-chip">${String(l.n).padStart(2, "0")}</span>
-        <span>
-          <span class="level-meta">
-            <span style="font-weight:700;font-size:1.05rem">${l.title}</span>
-            <span class="badge ${l.state === "active" ? "primary" : ""}">
-              ${l.state === "locked" ? icon("lock", 12) : l.state === "done" ? icon("check", 12) : ""}
-              ${stateLabel[l.state]}
-            </span>
-          </span>
-          <span style="display:block;margin:6px 0 0;color:var(--text-2);font-size:.92rem">${l.desc}</span>
-          <span style="display:block;margin-top:8px;font-size:.82rem;color:var(--text-3)">
-            ${items.length} lessons · ${doneCount} completed
-          </span>
-        </span>
-        <span class="chev" aria-hidden="true" style="color:var(--text-3);transition:transform .2s ease;
-              transform:rotate(${open ? 90 : 0}deg)">${icon("arrowRight", 20)}</span>
-      </button>
+  qs("#statProgress").textContent = pct + "%";
+  qs("#statLessons").textContent = `${s.done} / ${totals.lessons}`;
+  qs("#statMinutes").textContent = totals.minutes + " min";
+  qs("#statQuiz").textContent = s.answered ? `${s.correct} / ${s.answered}` : "—";
+  qs("#overallBar").style.width = pct + "%";
 
-      <div id="lvl-${l.n}" class="lvl-body" ${open ? "" : "hidden"}
-           style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
-        ${items
-          .map(
-            (it) => `
-          <div style="display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)">
-            <span style="width:26px;height:26px;border-radius:9px;flex:none;display:flex;align-items:center;
-                         justify-content:center;background:${
-                           it.done ? "var(--mint-soft)" : it.current ? "var(--primary-soft)" : "var(--surface-2)"
-                         };color:${it.done ? "var(--mint)" : it.current ? "var(--primary-ink)" : "var(--text-3)"}">
-              ${it.done ? icon("check", 15) : it.current ? icon("play", 12) : l.state === "locked" ? icon("lock", 13) : icon("book", 14)}
-            </span>
-            <span style="flex:1;min-width:0">
-              <span style="display:block;font-weight:${it.current ? 700 : 500};font-size:.94rem">${it.title}</span>
-              ${
-                it.current
-                  ? `<span class="progress" style="display:block;max-width:260px;margin-top:6px">
-                       <span class="progress-fill" data-progress="${it.progress}" style="display:block"></span>
-                     </span>`
-                  : ""
-              }
-            </span>
-            <span style="color:var(--text-3);font-size:.82rem;white-space:nowrap">${it.mins} min</span>
-            <button class="chip-btn" type="button"
-                    data-demo="${
-                      l.state === "locked"
-                        ? "Finish the previous level to unlock this lesson."
-                        : "Lesson player is not part of this static prototype."
-                    }">${l.state === "locked" ? "Locked" : it.done ? "Review" : it.current ? "Resume" : "Start"}</button>
-          </div>`
-          )
-          .join("")}
+  const next = nextLesson(allLessons);
+  const cont = qs("#continueCard");
+
+  if (!next) {
+    cont.innerHTML = `
+      <span class="icon-chip mint" style="margin:0">${icon("award", 22)}</span>
+      <div style="flex:1;min-width:240px">
+        <p class="kpi-label">Curriculum complete</p>
+        <h2 style="margin:2px 0 6px;font-size:1.3rem">All ${totals.lessons} written lessons finished</h2>
+        <p style="margin:0;color:var(--text-2);font-size:.9rem">
+          You answered ${s.correct} of ${s.answered} questions correctly. Levels 4–7 are still being written.
+        </p>
       </div>
-    </article>`;
-  })
-  .join("");
+      <a class="btn btn-primary" href="simulator.html">Practise in the simulator</a>`;
+    return;
+  }
 
-/* Accordion */
-qsa(".lvl-toggle").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    const body = qs("#" + btn.getAttribute("aria-controls"));
-    const open = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", String(!open));
-    body.hidden = open;
-    qs(".chev", btn).style.transform = `rotate(${open ? 0 : 90}deg)`;
-    if (!open) initProgressBars(body);
-  })
-);
+  const state = getLesson(next.id);
+  const pctInLesson = lessonPercent(next.id, next.steps.length);
+  const started = state.step > 0;
 
-/* Glossary */
+  cont.innerHTML = `
+    <span class="icon-chip" style="margin:0;background:var(--primary);color:#fff">${icon("play", 22)}</span>
+    <div style="flex:1;min-width:240px">
+      <p class="kpi-label">${started ? "Continue learning" : "Start here"}</p>
+      <h2 style="margin:2px 0 8px;font-size:1.3rem">${next.title}</h2>
+      <div class="progress" style="max-width:400px"><div class="progress-fill" style="width:${pctInLesson}%"></div></div>
+      <p style="margin:6px 0 0;font-size:.85rem;color:var(--text-2)">
+        Level ${next.level} · ${next.mins} min${started ? ` · ${pctInLesson}% complete` : ""}
+      </p>
+    </div>
+    <a class="btn btn-primary" href="lesson.html#${next.id}">${started ? "Resume" : "Start lesson"}</a>`;
+}
+
+/* ---------- Level list ---------- */
+function paintLevels() {
+  qs("#levelList").innerHTML = levelMeta
+    .map((lvl) => {
+      const items = lessonsForLevel(lvl.n);
+      const done = countDone(items);
+      const pct = levelPercent(items);
+      const complete = items.length > 0 && done === items.length;
+      const open = lvl.written && !complete && done >= 0 && items.some((l) => !isDone(l.id)) && lvl.n === firstUnfinishedLevel();
+
+      const badge = !lvl.written
+        ? `<span class="badge">${icon("book", 12)} Being written</span>`
+        : complete
+        ? `<span class="badge up">${icon("check", 12)} Completed</span>`
+        : done > 0
+        ? `<span class="badge primary">In progress</span>`
+        : `<span class="badge">Not started</span>`;
+
+      const body = lvl.written
+        ? items
+            .map((l) => {
+              const d = isDone(l.id);
+              const st = getLesson(l.id);
+              const started = !d && st.step > 0;
+              return `
+              <div class="lesson-row ${d ? "done" : started ? "started" : ""}">
+                <span class="lesson-state">${d ? icon("check", 15) : started ? icon("play", 12) : icon("book", 14)}</span>
+                <span class="lesson-name">
+                  ${l.title}
+                  ${started ? `<span style="display:block;font-size:.78rem;color:var(--text-3);font-weight:400">
+                      ${lessonPercent(l.id, l.steps.length)}% complete</span>` : ""}
+                </span>
+                <span class="lesson-mins">${l.mins} min</span>
+                <a class="chip-btn btn-sm" href="lesson.html#${l.id}">${d ? "Review" : started ? "Resume" : "Start"}</a>
+              </div>`;
+            })
+            .join("")
+        : `
+          <p style="margin:0 0 12px;color:var(--text-2);font-size:.92rem">
+            The lessons for this level are still being written. Here is what they will cover:
+          </p>
+          ${lvl.preview
+            .map(
+              (p) => `<div class="lesson-row" style="opacity:.72">
+                <span class="lesson-state">${icon("book", 14)}</span>
+                <span class="lesson-name">${p}</span>
+                <span class="lesson-mins">Planned</span>
+              </div>`
+            )
+            .join("")}
+          ${
+            lvl.practiceHref
+              ? `<a class="btn btn-secondary btn-sm" href="${lvl.practiceHref}" style="margin-top:14px">
+                   ${lvl.practiceLabel}</a>`
+              : ""
+          }`;
+
+      return `
+      <article class="card level-row ${lvl.written ? "" : "locked"}" style="display:block">
+        <button class="lvl-toggle" type="button" aria-expanded="${open}" aria-controls="lvl-${lvl.n}"
+                style="all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:20px;
+                       align-items:center;width:100%;box-sizing:border-box">
+          <span class="level-chip">${String(lvl.n).padStart(2, "0")}</span>
+          <span>
+            <span class="level-meta">
+              <span style="font-weight:700;font-size:1.05rem">${lvl.title}</span>
+              ${badge}
+            </span>
+            <span style="display:block;margin:6px 0 0;color:var(--text-2);font-size:.92rem">${lvl.desc}</span>
+            <span style="display:block;margin-top:8px;font-size:.82rem;color:var(--text-3)">
+              ${lvl.written
+                ? `${items.length} lessons · ${done} completed${pct ? ` · ${pct}%` : ""}`
+                : `${lvl.preview.length} lessons planned`}
+            </span>
+            ${lvl.written && done > 0
+              ? `<span class="progress" style="display:block;margin-top:10px;max-width:340px">
+                   <span class="progress-fill" style="display:block;width:${pct}%"></span></span>`
+              : ""}
+          </span>
+          <span class="chev" aria-hidden="true" style="color:var(--text-3);transition:transform .2s ease;
+                transform:rotate(${open ? 90 : 0}deg)">${icon("arrowRight", 20)}</span>
+        </button>
+        <div id="lvl-${lvl.n}" class="lvl-body" ${open ? "" : "hidden"}
+             style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">${body}</div>
+      </article>`;
+    })
+    .join("");
+
+  qsa(".lvl-toggle").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const body = qs("#" + btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      body.hidden = open;
+      qs(".chev", btn).style.transform = `rotate(${open ? 0 : 90}deg)`;
+    })
+  );
+}
+
+function firstUnfinishedLevel() {
+  for (const lvl of levelMeta) {
+    if (!lvl.written) continue;
+    const items = lessonsForLevel(lvl.n);
+    if (items.some((l) => !isDone(l.id))) return lvl.n;
+  }
+  return 1;
+}
+
+/* ---------- Glossary ---------- */
 qs("#glossaryList").innerHTML = glossary
   .map(
     (g) => `
@@ -97,11 +177,25 @@ qs("#glossaryList").innerHTML = glossary
   )
   .join("");
 
-/* Content injected after boot() needs its own observers and handlers */
-initReveal();
-initProgressBars();
-qsa("[data-demo]").forEach((b) => {
-  if (b.dataset.wired) return;
-  b.dataset.wired = "1";
-  b.addEventListener("click", () => toast(b.dataset.demo));
+/* ---------- Reset ---------- */
+function paintReset() {
+  qs("#resetWrap").hidden = !hasAnyProgress();
+}
+
+qs("#resetBtn").addEventListener("click", () => {
+  if (!confirm("Clear all lesson progress stored in this browser?")) return;
+  resetAll();
+  paintAll();
+  toast("Progress cleared.");
 });
+
+function paintAll() {
+  paintSummary();
+  paintLevels();
+  paintReset();
+  initReveal();
+  initProgressBars();
+}
+
+paintAll();
+document.addEventListener("investiq:progress", paintAll);

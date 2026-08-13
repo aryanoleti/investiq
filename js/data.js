@@ -10,73 +10,9 @@ export const CURRENCY = "₹";
 export const fmtINR = (n, opts = {}) =>
   CURRENCY + n.toLocaleString("en-IN", { maximumFractionDigits: 0, ...opts });
 
-/* ---------- Learner ---------- */
-export const learner = {
-  name: "Alex",
-  level: 3,
-  levelTitle: "Reading the Numbers",
-  levelProgress: 68,
-  skillScore: 82,
-  currentLesson: { title: "Understanding P/E Ratios", progress: 72 },
-  streakDays: 12,
-  lessonsDone: 34,
-};
-
-/* ---------- Learning pathway ---------- */
-export const levels = [
-  { n: 1, title: "Financial Foundations", desc: "Stocks, shares, markets, risk, return and diversification.", state: "done", progress: 100 },
-  { n: 2, title: "Understanding Companies", desc: "Revenue, profit, debt, cash flow and financial statements.", state: "done", progress: 100 },
-  { n: 3, title: "Reading the Numbers", desc: "P/E, EPS, ROE, debt-to-equity and other financial ratios.", state: "active", progress: 68 },
-  { n: 4, title: "Analyzing Companies", desc: "Compare fictional companies and make evidence-based decisions.", state: "locked", progress: 0 },
-  { n: 5, title: "Build Your Portfolio", desc: "Allocate virtual money across simulated investments.", state: "locked", progress: 0 },
-  { n: 6, title: "Survive the Market", desc: "Respond to unexpected simulated market events.", state: "locked", progress: 0 },
-  { n: 7, title: "Think Like an Investor", desc: "Defend decisions, review mistakes and improve strategy.", state: "locked", progress: 0 },
-];
-
-/* Lessons inside each level — used by the Learn page */
-export const lessons = {
-  1: [
-    { title: "What a share actually is", mins: 6, done: true },
-    { title: "Why companies sell shares", mins: 7, done: true },
-    { title: "How a market sets a price", mins: 9, done: true },
-    { title: "Risk, return and the trade-off", mins: 8, done: true },
-    { title: "Diversification in plain terms", mins: 7, done: true },
-  ],
-  2: [
-    { title: "Reading an income statement", mins: 11, done: true },
-    { title: "Revenue vs profit vs cash", mins: 9, done: true },
-    { title: "What debt does to a business", mins: 10, done: true },
-    { title: "The balance sheet, one line at a time", mins: 12, done: true },
-  ],
-  3: [
-    { title: "What a ratio is for", mins: 5, done: true },
-    { title: "Earnings per share (EPS)", mins: 8, done: true },
-    { title: "Understanding P/E ratios", mins: 10, done: false, current: true, progress: 72 },
-    { title: "Return on equity (ROE)", mins: 9, done: false },
-    { title: "Debt-to-equity", mins: 8, done: false },
-    { title: "When ratios mislead you", mins: 11, done: false },
-  ],
-  4: [
-    { title: "Building a comparison table", mins: 10, done: false },
-    { title: "Reading five years, not one quarter", mins: 12, done: false },
-    { title: "Evidence vs narrative", mins: 9, done: false },
-  ],
-  5: [
-    { title: "Position sizing with simulated money", mins: 10, done: false },
-    { title: "Concentration and its cost", mins: 8, done: false },
-    { title: "Writing down your reason before you act", mins: 6, done: false },
-  ],
-  6: [
-    { title: "What a drawdown feels like", mins: 9, done: false },
-    { title: "Reacting to news vs reacting to loss", mins: 11, done: false },
-    { title: "Rebalancing without panicking", mins: 10, done: false },
-  ],
-  7: [
-    { title: "Defending a decision to the mentor", mins: 12, done: false },
-    { title: "Finding your repeated mistakes", mins: 10, done: false },
-    { title: "Writing an investment policy for yourself", mins: 14, done: false },
-  ],
-};
+/* ---------- Learner ----------
+   Real learning progress now lives in progress.js and the curriculum in
+   curriculum.js. Only simulator-side mock data remains in this file. */
 
 /* Glossary shown on the Learn page */
 export const glossary = [

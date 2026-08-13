@@ -4,8 +4,10 @@
 import { boot, qs, qsa, icon, toast, reducedMotion, initProgressBars, initReveal, whenInView } from "./app.js";
 import { lineChart, donutChart, barChart, allocationBar } from "./charts.js";
 import {
-  levels, portfolio, marketEvents, mentorScript, reasoningScores, company, fmtINR,
+  portfolio, marketEvents, mentorScript, reasoningScores, company, fmtINR,
 } from "./data.js";
+import { levelMeta, lessonsForLevel, totals, allLessons } from "./curriculum.js";
+import { countDone, levelPercent, nextLesson, isDone } from "./progress.js";
 
 boot();
 
@@ -25,36 +27,59 @@ allocationBar(qs("#heroAlloc"), {
   data: portfolio.holdings.map((h) => ({ label: h.name, value: h.allocation, series: h.series })),
 });
 
-/* ---------- Pathway list ---------- */
-const stateLabel = { done: "Completed", active: "In progress", locked: "Locked" };
-qs("#pathwayList").innerHTML = levels
-  .map(
-    (l, i) => `
-  <div class="card level-row ${l.state} reveal${i < 4 ? " reveal-d" + i : ""}">
-    <div class="level-chip">${String(l.n).padStart(2, "0")}</div>
+/* ---------- Pathway list: real curriculum, real progress ---------- */
+qs("#pathwayList").innerHTML = levelMeta
+  .map((lvl, i) => {
+    const items = lessonsForLevel(lvl.n);
+    const done = countDone(items);
+    const pct = levelPercent(items);
+    const complete = items.length > 0 && done === items.length;
+
+    const badge = !lvl.written
+      ? `<span class="badge">${icon("book", 12)} Being written</span>`
+      : complete
+      ? `<span class="badge up">${icon("check", 12)} Completed</span>`
+      : done > 0
+      ? `<span class="badge primary">In progress</span>`
+      : `<span class="badge">${items.length} lessons ready</span>`;
+
+    return `
+  <div class="card level-row ${lvl.written ? "" : "locked"} reveal${i < 4 ? " reveal-d" + i : ""}">
+    <div class="level-chip">${String(lvl.n).padStart(2, "0")}</div>
     <div>
       <div class="level-meta">
-        <h3 style="margin:0;font-size:1.05rem">${l.title}</h3>
-        <span class="badge ${l.state === "active" ? "primary" : ""}">
-          ${l.state === "locked" ? icon("lock", 12) : l.state === "done" ? icon("check", 12) : ""}
-          ${stateLabel[l.state]}
-        </span>
+        <h3 style="margin:0;font-size:1.05rem">${lvl.title}</h3>
+        ${badge}
       </div>
-      <p style="margin:6px 0 0;color:var(--text-2);font-size:.92rem">${l.desc}</p>
+      <p style="margin:6px 0 0;color:var(--text-2);font-size:.92rem">${lvl.desc}</p>
       ${
-        l.state !== "locked"
+        lvl.written
           ? `<div class="progress" style="margin-top:10px;max-width:340px">
-               <div class="progress-fill" data-progress="${l.progress}"></div>
+               <div class="progress-fill" data-progress="${pct}"></div>
              </div>`
           : ""
       }
     </div>
     <div class="level-side" style="text-align:right;color:var(--text-3);font-size:.85rem;font-weight:600">
-      ${l.state === "locked" ? "—" : l.progress + "%"}
+      ${lvl.written ? pct + "%" : "—"}
     </div>
-  </div>`
-  )
+  </div>`;
+  })
   .join("");
+
+/* Pathway header reflects what is actually written and actually done */
+const doneCount = allLessons.filter((l) => isDone(l.id)).length;
+const overallPct = Math.round((doneCount / totals.lessons) * 100);
+qs("#pathwaySummary").textContent =
+  `${totals.lessons} lessons written across Levels 1–3 · ${doneCount} completed`;
+qs("#pathwayBar").dataset.progress = overallPct;
+
+const nxt = nextLesson(allLessons);
+if (nxt) {
+  const cta = qs("#pathwayCta");
+  cta.href = `lesson.html#${nxt.id}`;
+  cta.textContent = doneCount ? `Continue: ${nxt.title}` : `Start: ${nxt.title}`;
+}
 
 /* ---------- AI mentor chat: type the script out on view ---------- */
 const chat = qs("#mentorChat");

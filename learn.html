@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn — InvestIQ</title>
-<meta name="description" content="Seven structured levels from financial foundations to thinking like an investor. Interactive lessons with fictional companies and simulated markets.">
+<meta name="description" content="Fifteen written lessons across three levels: foundations, reading financial statements, and financial ratios. Interactive, with a question at the end of every idea.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,56 +21,49 @@
     <div class="page-head">
       <div>
         <p class="eyebrow">Your investing journey</p>
-        <h1>Seven levels, in order</h1>
+        <h1>Learn to read a company</h1>
         <p class="sub" style="max-width:62ch">
-          Each level unlocks the next. Lessons are short; every one ends with something you
-          apply to a fictional company or a simulated portfolio.
+          Fifteen written lessons across three levels. Each one is a handful of short steps with
+          worked examples on fictional companies, and a question at the end of every idea.
         </p>
       </div>
-      <a class="btn btn-primary" href="dashboard.html">Continue where I left off</a>
+      <div id="resetWrap" hidden>
+        <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">Reset my progress</button>
+      </div>
     </div>
 
     <!-- Overall progress -->
-    <div class="card reveal" style="margin-bottom:26px">
-      <div class="grid-4" style="gap:24px;align-items:center">
+    <div class="card" style="margin-bottom:22px">
+      <div class="grid-4" style="gap:24px;align-items:start">
         <div>
           <p class="kpi-label">Overall progress</p>
-          <p class="kpi-value"><span data-count="34">34</span>%</p>
+          <p class="kpi-value" id="statProgress">0%</p>
         </div>
         <div>
           <p class="kpi-label">Lessons completed</p>
-          <p class="kpi-value"><span data-count="14">14</span> / 41</p>
+          <p class="kpi-value" id="statLessons">0 / 15</p>
         </div>
         <div>
-          <p class="kpi-label">Current level</p>
-          <p class="kpi-value" style="font-size:1.15rem">Level 3 — Reading the Numbers</p>
+          <p class="kpi-label">Written content</p>
+          <p class="kpi-value" id="statMinutes">130 min</p>
         </div>
         <div>
-          <p class="kpi-label">Learning streak</p>
-          <p class="kpi-value"><span data-count="12">12</span> days</p>
+          <p class="kpi-label">Questions correct</p>
+          <p class="kpi-value" id="statQuiz">—</p>
         </div>
       </div>
-      <div class="progress" style="margin-top:18px"><div class="progress-fill" data-progress="34"></div></div>
+      <div class="progress" style="margin-top:18px"><div class="progress-fill" id="overallBar" style="width:0"></div></div>
+      <p style="margin:12px 0 0;font-size:.83rem;color:var(--text-3)">
+        Progress is stored in this browser only — there is no account and nothing is uploaded.
+      </p>
     </div>
 
-    <!-- Continue card -->
-    <div class="card reveal" style="margin-bottom:34px;background:var(--primary-soft);border-color:var(--border-strong);
-                display:flex;gap:22px;align-items:center;flex-wrap:wrap">
-      <span class="icon-chip" data-icon="play" style="margin:0;background:var(--primary);color:#fff"></span>
-      <div style="flex:1;min-width:240px">
-        <p style="margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
-          Continue learning
-        </p>
-        <h2 style="margin:2px 0 8px;font-size:1.35rem">Understanding P/E Ratios</h2>
-        <div class="progress" style="max-width:400px"><div class="progress-fill" data-progress="72"></div></div>
-        <p style="margin:6px 0 0;font-size:.85rem;color:var(--text-2)">72% complete · about 3 minutes left</p>
-      </div>
-      <button class="btn btn-primary" type="button"
-              data-demo="Lesson player is not part of this static prototype.">Continue</button>
-    </div>
+    <!-- Continue / start -->
+    <div class="card" id="continueCard" style="margin-bottom:34px;background:var(--primary-soft);
+         border-color:var(--border-strong);display:flex;gap:22px;align-items:center;flex-wrap:wrap"></div>
 
-    <!-- Levels accordion -->
-    <h2 class="reveal" style="margin-bottom:16px">All levels</h2>
+    <!-- Levels -->
+    <h2 style="margin-bottom:16px">All levels</h2>
     <div id="levelList" class="pathway" style="max-width:none"></div>
 
     <!-- Glossary -->
@@ -78,14 +71,14 @@
       <div class="section-head reveal">
         <p class="eyebrow">Reference</p>
         <h2 id="glossary-title">Plain-language glossary</h2>
-        <p class="lead">Every term the platform uses, defined without using three more terms you don't know yet.</p>
+        <p class="lead">Every term the lessons use, defined without using three more terms you don't know yet.</p>
       </div>
       <div class="grid-2" id="glossaryList"></div>
     </section>
 
     <p class="disclaimer" style="margin-top:44px">
-      Educational simulation only. All companies and figures used in lessons are fictional.
-      Nothing on this platform constitutes financial advice.
+      Every company, price and financial statement used in these lessons is fictional and written
+      for teaching. Educational content only — nothing here is financial advice.
     </p>
   </div>
 </main>
