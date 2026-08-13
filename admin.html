@@ -104,8 +104,7 @@
             <button class="chip-btn selected" type="button" data-filter="all">All</button>
             <button class="chip-btn" type="button" data-filter="live">Simulating</button>
             <button class="chip-btn" type="button" data-filter="idle">Idle</button>
-            <button class="btn btn-primary btn-sm" type="button"
-                    data-demo="Exporting learner data needs a backend.">Export CSV</button>
+            <button class="btn btn-primary btn-sm" type="button" id="exportBtn">Export CSV</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -131,7 +130,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
           <h2 style="margin:0;font-size:1.05rem">All courses</h2>
           <button class="btn btn-primary btn-sm" type="button"
-                  data-demo="Course authoring needs a backend and a content store.">
+                  data-demo="Lessons are written as files in js/content — see the README for how to add one.">
             Create course
           </button>
         </div>
@@ -167,7 +166,7 @@
           <h2 style="margin:0 0 10px;font-size:1.05rem">Upcoming market events</h2>
           <div id="upcomingRows"></div>
           <button class="btn btn-secondary btn-sm" type="button" style="margin-top:14px"
-                  data-demo="Scheduling events needs the simulation engine — a future backend service.">
+                  data-demo="Events are scheduled by the simulation engine. Try the simulator to see them fire.">
             Schedule event
           </button>
         </div>

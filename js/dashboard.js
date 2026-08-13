@@ -55,7 +55,7 @@ function paintLearning() {
       <span class="icon-chip mint" style="margin:0">${icon("award", 22)}</span>
       <div style="flex:1;min-width:220px">
         <p style="margin:0;font-size:1.1rem;font-weight:700">All ${totals.lessons} written lessons complete</p>
-        <p style="margin:4px 0 0;font-size:.88rem;color:var(--text-2)">Levels 4–7 are still being written.</p>
+        <p style="margin:4px 0 0;font-size:.88rem;color:var(--text-2)">All seven levels finished.</p>
       </div>
       <a class="btn btn-secondary" href="simulator.html">Practise</a>`;
   }

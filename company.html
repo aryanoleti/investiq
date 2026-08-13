@@ -35,14 +35,37 @@
         <p class="sub"><span id="coSector"></span> · Ticker <strong id="coTicker"></strong></p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-secondary" type="button" data-demo="Saving notes needs an account — a future backend feature.">Save notes</button>
-        <a class="btn btn-primary" href="simulator.html">Add to virtual portfolio</a>
+        <button class="btn btn-secondary" type="button" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">
+          My notes
+        </button>
+        <a class="btn btn-primary" href="simulator.html">Open the simulator</a>
       </div>
     </div>
 
     <div class="card reveal" style="margin-bottom:24px">
       <h2 style="margin:0 0 8px;font-size:1.1rem">Overview</h2>
       <p style="margin:0;color:var(--text-2)" id="coBlurb"></p>
+    </div>
+
+    <!-- Notes: saved in this browser -->
+    <div class="card" id="notesPanel" hidden style="margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:1.1rem">My notes on Nova Energy</h2>
+        <span class="badge" id="notesSaved">Not saved yet</span>
+      </div>
+      <p style="color:var(--text-2);font-size:.9rem;margin:8px 0 12px">
+        Level 5 asks you to write your reasoning down <em>before</em> you act — expectation,
+        supporting numbers, and what would tell you that you were wrong.
+      </p>
+      <label class="visually-hidden" for="notesInput">Your notes on Nova Energy</label>
+      <textarea id="notesInput" rows="7" placeholder="I expect… because… I would be wrong if…"
+        style="width:100%;font:inherit;font-size:.96rem;line-height:1.6;padding:14px;border-radius:12px;
+               border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);resize:vertical"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <button class="btn btn-primary btn-sm" type="button" id="notesSave">Save notes</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="notesClear">Clear</button>
+        <span style="font-size:.82rem;color:var(--text-3)">Stored in this browser only — nothing is uploaded.</span>
+      </div>
     </div>
 
     <!-- Key metrics -->
@@ -131,7 +154,7 @@
         </p>
       </div>
       <button class="btn btn-secondary" type="button"
-              data-demo="The mentor conversation needs the AI service — a future backend.">Answer the mentor</button>
+              data-demo="The mentor here is scripted. The simulator has a mentor that reacts to your real decisions.">Answer the mentor</button>
     </div>
 
     <p class="disclaimer" style="margin-top:44px">

@@ -1,16 +1,23 @@
 /* ============================================================
    InvestIQ — curriculum index
-   Assembles the written lessons and describes the levels that
-   are still being written. Nothing here claims a lesson exists
-   before its content does.
+   Assembles the written lessons into levels. `written: false`
+   on a level makes the UI show its planned titles instead of
+   lesson links, so nothing ever claims a lesson exists before
+   its content does. All seven levels are written today.
    ============================================================ */
 
 import level1 from "./content/level1.js";
 import level2 from "./content/level2.js";
 import level3 from "./content/level3.js";
+import level4 from "./content/level4.js";
+import level5 from "./content/level5.js";
+import level6 from "./content/level6.js";
+import level7 from "./content/level7.js";
 
 /* Every lesson that has real content, in teaching order */
-export const allLessons = [...level1, ...level2, ...level3];
+export const allLessons = [
+  ...level1, ...level2, ...level3, ...level4, ...level5, ...level6, ...level7,
+];
 
 export const lessonById = Object.fromEntries(allLessons.map((l) => [l.id, l]));
 
@@ -45,49 +52,30 @@ export const levelMeta = [
   {
     n: 4, title: "Analyzing Companies",
     desc: "Compare fictional companies and make evidence-based decisions.",
-    written: false,
-    preview: [
-      "Building a comparison table",
-      "Reading five years, not one quarter",
-      "Evidence vs narrative",
-    ],
-    /* This level's skill is already practisable on the company page. */
+    written: true,
     practiceHref: "company.html",
-    practiceLabel: "Practise it now on Nova Energy",
+    practiceLabel: "Practise it on Nova Energy",
   },
   {
     n: 5, title: "Build Your Portfolio",
     desc: "Allocate virtual money across simulated investments.",
-    written: false,
-    preview: [
-      "Position sizing with simulated money",
-      "Concentration and its cost",
-      "Writing down your reason before you act",
-    ],
+    written: true,
     practiceHref: "simulator.html",
-    practiceLabel: "Practise it now in the simulator",
+    practiceLabel: "Practise it in the simulator",
   },
   {
     n: 6, title: "Survive the Market",
     desc: "Respond to unexpected simulated market events.",
-    written: false,
-    preview: [
-      "What a drawdown feels like",
-      "Reacting to news vs reacting to loss",
-      "Rebalancing without panicking",
-    ],
+    written: true,
     practiceHref: "simulator.html",
-    practiceLabel: "Practise it now in the simulator",
+    practiceLabel: "Practise it in the simulator",
   },
   {
     n: 7, title: "Think Like an Investor",
     desc: "Defend decisions, review mistakes and improve strategy.",
-    written: false,
-    preview: [
-      "Defending a decision to the mentor",
-      "Finding your repeated mistakes",
-      "Writing an investment policy for yourself",
-    ],
+    written: true,
+    practiceHref: "simulator.html",
+    practiceLabel: "Practise it in the simulator",
   },
 ];
 

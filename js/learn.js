@@ -34,7 +34,7 @@ function paintSummary() {
         <p class="kpi-label">Curriculum complete</p>
         <h2 style="margin:2px 0 6px;font-size:1.3rem">All ${totals.lessons} written lessons finished</h2>
         <p style="margin:0;color:var(--text-2);font-size:.9rem">
-          You answered ${s.correct} of ${s.answered} questions correctly. Levels 4–7 are still being written.
+          You answered ${s.correct} of ${s.answered} questions correctly across the whole curriculum.
         </p>
       </div>
       <a class="btn btn-primary" href="simulator.html">Practise in the simulator</a>`;
@@ -76,6 +76,11 @@ function paintLevels() {
         ? `<span class="badge primary">In progress</span>`
         : `<span class="badge">Not started</span>`;
 
+      const practiceLink = lvl.practiceHref
+        ? `<a class="btn btn-secondary btn-sm" href="${lvl.practiceHref}" style="margin-top:16px">
+             ${lvl.practiceLabel}</a>`
+        : "";
+
       const body = lvl.written
         ? items
             .map((l) => {
@@ -94,12 +99,12 @@ function paintLevels() {
                 <a class="chip-btn btn-sm" href="lesson.html#${l.id}">${d ? "Review" : started ? "Resume" : "Start"}</a>
               </div>`;
             })
-            .join("")
+            .join("") + practiceLink
         : `
           <p style="margin:0 0 12px;color:var(--text-2);font-size:.92rem">
             The lessons for this level are still being written. Here is what they will cover:
           </p>
-          ${lvl.preview
+          ${(lvl.preview || [])
             .map(
               (p) => `<div class="lesson-row" style="opacity:.72">
                 <span class="lesson-state">${icon("book", 14)}</span>
@@ -108,12 +113,7 @@ function paintLevels() {
               </div>`
             )
             .join("")}
-          ${
-            lvl.practiceHref
-              ? `<a class="btn btn-secondary btn-sm" href="${lvl.practiceHref}" style="margin-top:14px">
-                   ${lvl.practiceLabel}</a>`
-              : ""
-          }`;
+          ${practiceLink}`;
 
       return `
       <article class="card level-row ${lvl.written ? "" : "locked"}" style="display:block">

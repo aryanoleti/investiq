@@ -1,8 +1,9 @@
 /* ============================================================
    InvestIQ — Mock data layer
    Every value here is fictional and for education/demo only.
-   Swap these exports for API calls when a backend is added;
-   nothing else in the app reads data from anywhere but here.
+   Holding every fictional value in one module is what keeps the
+   invented companies consistent across pages. Live simulation
+   state lives in simulation.js; learner progress in progress.js.
    ============================================================ */
 
 export const CURRENCY = "₹";

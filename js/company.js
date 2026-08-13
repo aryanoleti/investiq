@@ -1,7 +1,7 @@
 /* ============================================================
    InvestIQ — Company analysis page
    ============================================================ */
-import { boot, qs, qsa, icon, wireDemoButtons, initReveal } from "./app.js";
+import { boot, qs, qsa, icon, toast, wireDemoButtons, initReveal } from "./app.js";
 import { barChart, lineChart } from "./charts.js";
 import { company, peers } from "./data.js";
 
@@ -143,6 +143,50 @@ qs("#resetNotice").addEventListener("click", () => {
   });
   feedback.hidden = true;
   updateCount();
+});
+
+/* ---------- Notes, saved locally ---------- */
+const NOTES_KEY = "investiq-notes-nova";
+const notesPanel = qs("#notesPanel");
+const notesInput = qs("#notesInput");
+const notesToggle = qs("#notesToggle");
+const notesSaved = qs("#notesSaved");
+
+const readNotes = () => {
+  try { return localStorage.getItem(NOTES_KEY) || ""; } catch { return ""; }
+};
+
+function markSaved(when) {
+  notesSaved.textContent = when ? `Saved ${when}` : "Not saved yet";
+  notesSaved.className = "badge" + (when ? " up" : "");
+}
+
+notesInput.value = readNotes();
+markSaved(notesInput.value ? "earlier" : "");
+if (notesInput.value) notesPanel.hidden = false, notesToggle.setAttribute("aria-expanded", "true");
+
+notesToggle.addEventListener("click", () => {
+  const open = notesPanel.hidden;
+  notesPanel.hidden = !open;
+  notesToggle.setAttribute("aria-expanded", String(open));
+  if (open) notesInput.focus();
+});
+
+qs("#notesSave").addEventListener("click", () => {
+  try {
+    localStorage.setItem(NOTES_KEY, notesInput.value);
+    markSaved("just now");
+    toast(notesInput.value.trim() ? "Notes saved in this browser." : "Empty note saved.");
+  } catch {
+    toast("This browser is blocking storage, so the note could not be saved.");
+  }
+});
+
+qs("#notesClear").addEventListener("click", () => {
+  notesInput.value = "";
+  try { localStorage.removeItem(NOTES_KEY); } catch { /* ignore */ }
+  markSaved("");
+  toast("Notes cleared.");
 });
 
 initReveal();

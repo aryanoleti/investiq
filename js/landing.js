@@ -71,7 +71,7 @@ qs("#pathwayList").innerHTML = levelMeta
 const doneCount = allLessons.filter((l) => isDone(l.id)).length;
 const overallPct = Math.round((doneCount / totals.lessons) * 100);
 qs("#pathwaySummary").textContent =
-  `${totals.lessons} lessons written across Levels 1–3 · ${doneCount} completed`;
+  `${totals.lessons} lessons across all 7 levels · ${doneCount} completed`;
 qs("#pathwayBar").dataset.progress = overallPct;
 
 const nxt = nextLesson(allLessons);

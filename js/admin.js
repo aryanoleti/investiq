@@ -2,7 +2,7 @@
    InvestIQ — Admin panel (mock auth, mock data)
    ============================================================ */
 import {
-  initTheme, qs, qsa, icon, toast, wireDemoButtons, initCounters, initProgressBars, countUp,
+  initTheme, qs, qsa, icon, toast, wireDemoButtons, initCounters, initProgressBars, downloadCSV,
 } from "./app.js";
 import { lineChart, barChart, hBarChart } from "./charts.js";
 import {
@@ -125,6 +125,19 @@ qs("#learnerSearch").addEventListener("input", (e) => {
   applyLearnerFilters();
 });
 
+/* Export the currently filtered rows — a real file, generated in the browser */
+qs("#exportBtn").addEventListener("click", () => {
+  const rows = adminLearners.filter((l) => {
+    const byFilter = filter === "all" ? true : filter === "live" ? l.sim === "live" : l.sim !== "live";
+    const bySearch = !search || (l.name + " " + l.email).toLowerCase().includes(search.toLowerCase());
+    return byFilter && bySearch;
+  });
+  const header = ["Learner", "Email", "Level", "Progress %", "Skill score", "Simulation", "Last active"];
+  const body = rows.map((l) => [l.name, l.email, l.level, l.progress, l.score, l.sim, l.active]);
+  downloadCSV(`investiq-learners-${new Date().toISOString().slice(0, 10)}.csv`, [header, ...body]);
+  toast(`Exported ${rows.length} learner${rows.length === 1 ? "" : "s"} to CSV.`);
+});
+
 /* ---------- Courses table ---------- */
 qs("#courseRows").innerHTML = adminCourses
   .map(
@@ -145,7 +158,7 @@ qs("#courseRows").innerHTML = adminCourses
     <td><span class="badge ${c.status === "Published" ? "up" : ""}">${c.status}</span></td>
     <td>
       <span style="display:flex;gap:6px">
-        <button class="chip-btn btn-sm" type="button" data-demo="Course editing needs a backend content store.">Edit</button>
+        <button class="chip-btn btn-sm" type="button" data-demo="Lessons are written as files in js/content — see the README for how to add one.">Edit</button>
         <button class="chip-btn btn-sm" type="button" data-course="${i}">${c.status === "Published" ? "Unpublish" : "Publish"}</button>
       </span>
     </td>
@@ -235,7 +248,7 @@ qs("#conditionRows").innerHTML = conditions
     </div>
     <span class="badge primary">${c.value}</span>
     <button class="chip-btn btn-sm" type="button"
-            data-demo="Simulation controls need the engine — a future backend service.">Adjust</button>
+            data-demo="These illustrate the engine's inputs. The live engine runs on the simulator page.">Adjust</button>
   </div>`
   )
   .join("");
