@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator — InvestIQ</title>
+<meta name="description" content="A virtual portfolio of fictional companies, simulated market events, and an AI mentor that questions every decision. No real money involved.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-nav></div>
+
+<main id="main" class="page-shell">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <p class="eyebrow"><span class="ai-dot" style="background:var(--primary-ink)"></span> Simulation running</p>
+        <h1>Market Simulator</h1>
+        <p class="sub">Simulated month 12 of 24 · Scenario: <strong>Steady Growth Market</strong> · Every company below is fictional.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-secondary" type="button" data-demo="Restarting a simulation needs a backend — this prototype uses fixed mock data.">Restart simulation</button>
+        <button class="btn btn-primary" type="button" data-demo="Advancing time needs the simulation engine, which is a future backend service.">Advance one month</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="card kpi reveal">
+        <p class="kpi-label">Portfolio value</p>
+        <p class="kpi-value" data-count="1068000" data-prefix="₹">₹10,68,000</p>
+        <p class="kpi-sub">Simulated capital · started ₹10,00,000</p>
+      </div>
+      <div class="card kpi reveal reveal-d1">
+        <p class="kpi-label">Return</p>
+        <p class="kpi-value delta up" style="font-size:1.55rem">6.8%</p>
+        <p class="kpi-sub">vs simulated market +5.1%</p>
+      </div>
+      <div class="card kpi reveal reveal-d2">
+        <p class="kpi-label">Risk score</p>
+        <p class="kpi-value">Moderate</p>
+        <p class="kpi-sub">Consistent with your profile</p>
+      </div>
+      <div class="card kpi reveal reveal-d3">
+        <p class="kpi-label">Diversification</p>
+        <p class="kpi-value"><span data-count="78">78</span>/100</p>
+        <p class="kpi-sub">40% sits in two holdings</p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="portfolio-grid" style="margin-top:20px">
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+          <h2 style="margin:0;font-size:1.15rem">Simulated portfolio value</h2>
+          <div role="group" aria-label="Time range" style="display:flex;gap:6px">
+            <button class="chip-btn btn-sm selected" type="button" data-range="12">12M</button>
+            <button class="chip-btn btn-sm" type="button" data-range="6">6M</button>
+            <button class="chip-btn btn-sm" type="button" data-range="3">3M</button>
+          </div>
+        </div>
+        <div id="simChart" class="chart-box"></div>
+      </div>
+
+      <div class="card reveal reveal-d1">
+        <h2 style="margin:0 0 8px;font-size:1.15rem">Allocation</h2>
+        <div id="simDonut" class="chart-box"></div>
+        <div class="legend" id="simLegend"></div>
+      </div>
+    </div>
+
+    <!-- Holdings -->
+    <div class="card reveal" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:1.15rem">Holdings</h2>
+        <span class="badge">Fictional companies · simulated prices</span>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="data">
+          <caption class="visually-hidden">Simulated holdings with sector, allocation, performance and available actions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Company</th><th scope="col">Sector</th>
+              <th scope="col" class="num">Allocation</th><th scope="col" class="num">Value</th>
+              <th scope="col" class="num">Performance</th><th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="simHoldings"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Market events -->
+    <section style="padding:56px 0 0" aria-labelledby="events-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">This month's events</p>
+        <h2 id="events-title">Respond to the market</h2>
+        <p class="lead">Pick a response. In the full product the mentor immediately asks what evidence
+          you used — and remembers your answer next month.</p>
+      </div>
+      <div class="grid-2" id="simEvents"></div>
+    </section>
+
+    <!-- Mentor -->
+    <section style="padding:56px 0 0" aria-labelledby="mentor-title">
+      <div class="grid-2" style="align-items:start">
+        <div class="card reveal">
+          <div class="chat-head" style="border:none;padding:0 0 14px">
+            <span class="icon-chip teal" style="width:38px;height:38px;border-radius:11px;margin:0" data-icon="brain"></span>
+            <div>
+              <h2 id="mentor-title" style="margin:0;font-size:1.05rem">AI Mentor</h2>
+              <p style="margin:0;font-size:.78rem;color:var(--text-3)">Reviewing this month's decisions</p>
+            </div>
+            <span class="badge primary" style="margin-left:auto">Demo</span>
+          </div>
+          <div class="bubble ai show" style="max-width:100%">
+            <span class="who">AI Mentor</span>
+            Nova Energy is 25% of your portfolio and energy is 40% of it in total. Last month you told
+            me you wanted a balanced portfolio. Which of those two statements should change?
+          </div>
+          <div class="event-actions" style="margin-top:14px">
+            <button class="chip-btn" type="button" data-demo="The mentor's follow-up questions need the AI service — a future backend.">My reasoning changed</button>
+            <button class="chip-btn" type="button" data-demo="The mentor's follow-up questions need the AI service — a future backend.">My allocation should change</button>
+            <button class="chip-btn" type="button" data-demo="The mentor's follow-up questions need the AI service — a future backend.">Neither — here's why</button>
+          </div>
+        </div>
+
+        <div class="card reasoning-panel reveal reveal-d1">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px">
+            <h2 style="margin:0;font-size:1.05rem">Reasoning Analysis</h2>
+            <span class="badge">Simulated values</span>
+          </div>
+          <div id="simReasoning"></div>
+          <p style="font-size:.82rem;color:var(--text-3);margin:6px 0 0">
+            Scores measure how you decide, not how much you made. A profitable guess still scores badly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer" style="margin-top:48px">
+      Educational simulation only. No real money is involved. Every company, price and event on this
+      page is fictional. Nothing here constitutes financial advice.
+    </p>
+  </div>
+</main>
+
+<div data-footer></div>
+<script type="module" src="js/simulator.js"></script>
+</body>
+</html>

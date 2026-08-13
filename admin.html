@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — InvestIQ</title>
+<meta name="description" content="Administrator prototype: learners, courses, simulations, AI mentor statistics and analytics. Mock authentication and mock data only.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#adminMain">Skip to content</a>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <nav class="admin-sidebar" aria-label="Admin sections">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">IQ</span>Invest<span class="iq">IQ</span></a>
+    <button class="admin-nav-btn active" type="button" data-panel="overview"><span data-icon="grid"></span>Overview</button>
+    <button class="admin-nav-btn" type="button" data-panel="learners"><span data-icon="users"></span>Learners</button>
+    <button class="admin-nav-btn" type="button" data-panel="courses"><span data-icon="book"></span>Courses</button>
+    <button class="admin-nav-btn" type="button" data-panel="simulations"><span data-icon="activity"></span>Simulations</button>
+    <button class="admin-nav-btn" type="button" data-panel="mentor"><span data-icon="brain"></span>AI Mentor</button>
+    <button class="admin-nav-btn" type="button" data-panel="analytics"><span data-icon="chart"></span>Analytics</button>
+    <div class="sidebar-foot" style="margin-top:auto;padding-top:18px;border-top:1px solid var(--border)">
+      <p style="margin:0 0 10px;font-size:.75rem;color:var(--text-3);padding-inline:14px">
+        Mock admin session — no real authentication.
+      </p>
+      <a class="admin-nav-btn" href="index.html"><span data-icon="arrowRight"></span>Back to site</a>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="admin-main" id="adminMain">
+    <div class="admin-topbar">
+      <div>
+        <h1 style="margin:0;font-size:1.6rem" id="panelTitle">Overview</h1>
+        <p style="margin:2px 0 0;color:var(--text-2);font-size:.92rem" id="panelSub">
+          Platform health across all learners. All figures are mock data.
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="badge primary">Prototype</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span class="icon-moon" data-icon="moon"></span><span class="icon-sun" data-icon="sun"></span>
+        </button>
+        <span class="badge" style="gap:8px">
+          <span style="width:26px;height:26px;border-radius:50%;background:var(--grad-brand);color:#fff;
+                       display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800">AD</span>
+          Admin Demo
+        </span>
+      </div>
+    </div>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="admin-panel active" id="panel-overview" aria-label="Overview">
+      <div class="kpi-grid" id="adminKpis" style="grid-template-columns:repeat(5,1fr)"></div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <h2 style="margin:0 0 2px;font-size:1.05rem">Learner progression</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Active learners per week (indexed to 100)</p>
+          <div id="ovProgression" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 2px;font-size:1.05rem">Course completion by level</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Percentage of enrolled learners finishing</p>
+          <div id="ovCompletion" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.05rem">Most common learner mistakes</h2>
+          <div id="ovMistakes" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.05rem">Simulations running now</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col" class="num">Learners</th><th scope="col">Status</th></tr></thead>
+              <tbody id="ovSims"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LEARNERS ===== -->
+    <section class="admin-panel" id="panel-learners" aria-label="Learners" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px">
+            <label class="visually-hidden" for="learnerSearch">Search learners</label>
+            <input id="learnerSearch" type="search" placeholder="Search learners…"
+                   style="flex:1;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--border-strong);
+                          background:var(--surface-2);color:var(--text);min-height:42px">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="chip-btn selected" type="button" data-filter="all">All</button>
+            <button class="chip-btn" type="button" data-filter="live">Simulating</button>
+            <button class="chip-btn" type="button" data-filter="idle">Idle</button>
+            <button class="btn btn-primary btn-sm" type="button"
+                    data-demo="Exporting learner data needs a backend.">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Learners with level, progress, skill score, simulation status and last activity</caption>
+            <thead>
+              <tr>
+                <th scope="col">Learner</th><th scope="col" class="num">Level</th>
+                <th scope="col">Progress</th><th scope="col" class="num">Skill score</th>
+                <th scope="col">Simulation</th><th scope="col">Last active</th>
+              </tr>
+            </thead>
+            <tbody id="learnerRows"></tbody>
+          </table>
+        </div>
+        <p style="margin:14px 0 0;color:var(--text-3);font-size:.85rem" id="learnerCount"></p>
+      </div>
+    </section>
+
+    <!-- ===== COURSES ===== -->
+    <section class="admin-panel" id="panel-courses" aria-label="Courses" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+          <h2 style="margin:0;font-size:1.05rem">All courses</h2>
+          <button class="btn btn-primary btn-sm" type="button"
+                  data-demo="Course authoring needs a backend and a content store.">
+            Create course
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Courses with level, lesson count, enrolment, completion rate and publish state</caption>
+            <thead>
+              <tr>
+                <th scope="col">Course</th><th scope="col" class="num">Level</th>
+                <th scope="col" class="num">Lessons</th><th scope="col" class="num">Enrolled</th>
+                <th scope="col">Completion</th><th scope="col">Status</th><th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courseRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SIMULATIONS ===== -->
+    <section class="admin-panel" id="panel-simulations" aria-label="Simulations" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.05rem">Active simulations</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col" class="num">Learners</th><th scope="col">Started</th><th scope="col">Status</th></tr></thead>
+              <tbody id="simRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;font-size:1.05rem">Upcoming market events</h2>
+          <div id="upcomingRows"></div>
+          <button class="btn btn-secondary btn-sm" type="button" style="margin-top:14px"
+                  data-demo="Scheduling events needs the simulation engine — a future backend service.">
+            Schedule event
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <h2 style="margin:0 0 4px;font-size:1.05rem">Fictional companies</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 10px">
+            The invented universe learners trade in. No real company appears anywhere on the platform.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Volatility</th><th scope="col">Trend</th></tr></thead>
+              <tbody id="companyRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 14px;font-size:1.05rem">Market conditions</h2>
+          <div id="conditionRows"></div>
+          <p style="margin:16px 0 0;font-size:.85rem;color:var(--text-3)">
+            These controls are illustrative. In the full product they drive the simulation engine's
+            price generator and event frequency.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI MENTOR ===== -->
+    <section class="admin-panel" id="panel-mentor" aria-label="AI Mentor" hidden>
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card kpi">
+          <p class="kpi-label">Questions asked</p>
+          <p class="kpi-value" data-count="184920">184,920</p>
+          <p class="kpi-sub">All time, across all learners</p>
+        </div>
+        <div class="card kpi">
+          <p class="kpi-label">Average reasoning score</p>
+          <p class="kpi-value"><span data-count="74">74</span>/100</p>
+          <p class="kpi-sub">Up 3 points this quarter</p>
+        </div>
+        <div class="card kpi">
+          <p class="kpi-label">Follow-up rate</p>
+          <p class="kpi-value">2.8</p>
+          <p class="kpi-sub">Questions per decision, on average</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <h2 style="margin:0 0 4px;font-size:1.05rem">Most common learner mistakes</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 10px">Share of flagged decisions</p>
+          <div id="mentorMistakes" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 4px;font-size:1.05rem">Most difficult concepts</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 10px">Percentage of learners needing a second attempt</p>
+          <div id="mentorConcepts" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h2 style="margin:0 0 10px;font-size:1.05rem">Sample mentor exchange</h2>
+        <div class="chat" style="box-shadow:none;border:none;padding:0;gap:10px" id="adminChat"></div>
+      </div>
+    </section>
+
+    <!-- ===== ANALYTICS ===== -->
+    <section class="admin-panel" id="panel-analytics" aria-label="Analytics" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 2px;font-size:1.05rem">Learner progression</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Active learners per week (indexed to 100)</p>
+          <div id="anProgression" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 2px;font-size:1.05rem">Course completion by level</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Percentage finishing each level</p>
+          <div id="anCompletion" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 2px;font-size:1.05rem">Skill score distribution</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Percentage of learners in each band</p>
+          <div id="anScores" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 2px;font-size:1.05rem">Simulation performance</h2>
+          <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Median simulated portfolio return by scenario</p>
+          <div id="anSimPerf" class="chart-box"></div>
+          <p style="margin:12px 0 0;font-size:.85rem;color:var(--text-2)">
+            Returns are not the grade. A learner who loses simulated money for well-evidenced reasons
+            scores higher than one who profits on a guess.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer" style="margin:44px 0 0;text-align:left">
+      Administrator prototype with mock authentication and mock data. No learner records, courses or
+      simulations on this screen are real.
+    </p>
+  </main>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

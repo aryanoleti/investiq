@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Energy — Company Analysis — InvestIQ</title>
+<meta name="description" content="Practise reading a company's financials on Nova Energy, a fictional company built for teaching: revenue, margins, debt, cash flow and ratios.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-nav></div>
+
+<main id="main" class="page-shell">
+  <div class="container">
+
+    <!-- Fictional-company warning, first thing on the page -->
+    <div class="card reveal" style="background:var(--primary-soft);border-color:var(--border-strong);
+                display:flex;gap:14px;align-items:center;margin-bottom:26px">
+      <span class="icon-chip" data-icon="flask" style="margin:0"></span>
+      <p style="margin:0;font-size:.95rem">
+        <strong>Nova Energy does not exist.</strong> It is a teaching company with invented financials,
+        designed to contain a specific tension worth finding. Any resemblance to a real business is coincidental.
+      </p>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Company analysis · Level 4 exercise</p>
+        <h1 id="coName">Nova Energy</h1>
+        <p class="sub"><span id="coSector"></span> · Ticker <strong id="coTicker"></strong></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-secondary" type="button" data-demo="Saving notes needs an account — a future backend feature.">Save notes</button>
+        <a class="btn btn-primary" href="simulator.html">Add to virtual portfolio</a>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-bottom:24px">
+      <h2 style="margin:0 0 8px;font-size:1.1rem">Overview</h2>
+      <p style="margin:0;color:var(--text-2)" id="coBlurb"></p>
+    </div>
+
+    <!-- Key metrics -->
+    <h2 class="reveal" style="font-size:1.25rem;margin-bottom:14px">Key figures — FY25</h2>
+    <div class="metric-grid" id="coMetrics"></div>
+
+    <!-- Charts -->
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card reveal">
+        <h3 style="margin:0 0 2px">Revenue</h3>
+        <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">₹ Crore, FY21–FY25</p>
+        <div id="chartRevenue" class="chart-box"></div>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3 style="margin:0 0 2px">Net income</h3>
+        <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">₹ Crore, FY21–FY25</p>
+        <div id="chartIncome" class="chart-box"></div>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin:0 0 2px">Debt-to-equity</h3>
+        <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">Multiple, FY21–FY25</p>
+        <div id="chartDebt" class="chart-box"></div>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3 style="margin:0 0 2px">Free cash flow</h3>
+        <p style="color:var(--text-3);font-size:.85rem;margin:0 0 6px">₹ Crore, FY21–FY25</p>
+        <div id="chartCash" class="chart-box"></div>
+      </div>
+    </div>
+
+    <!-- Peer comparison -->
+    <div class="card reveal" style="margin-top:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:1.15rem">Compared with fictional peers</h2>
+        <span class="badge">All three companies are invented</span>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="data">
+          <caption class="visually-hidden">Nova Energy compared with two fictional peer companies</caption>
+          <thead>
+            <tr>
+              <th scope="col">Company</th><th scope="col" class="num">P/E</th>
+              <th scope="col" class="num">ROE</th><th scope="col" class="num">Debt/Equity</th>
+              <th scope="col" class="num">Revenue growth</th>
+            </tr>
+          </thead>
+          <tbody id="peerBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:14px 0 0;font-size:.88rem;color:var(--text-2)">
+        Nova grows fastest and borrows most. Helios grows slower with far less debt and a higher ROE.
+        Neither of those facts makes either one "better" — that depends on what you are trying to do.
+      </p>
+    </div>
+
+    <!-- What do you notice -->
+    <section style="padding:56px 0 0" aria-labelledby="notice-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Your turn</p>
+        <h2 id="notice-title">What do you notice?</h2>
+        <p class="lead">
+          Select everything the figures above actually support. Some statements are true, some
+          sound true, and one cannot be known from this data at all.
+        </p>
+      </div>
+
+      <div class="notice-options" id="noticeOptions"></div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center">
+        <button class="btn btn-primary" type="button" id="checkNotice">Check my answers</button>
+        <button class="btn btn-ghost" type="button" id="resetNotice">Reset</button>
+        <p style="margin:0;color:var(--text-3);font-size:.88rem" id="noticeCount" aria-live="polite">Nothing selected yet</p>
+      </div>
+
+      <div class="card" id="noticeFeedback" hidden style="margin-top:20px"></div>
+    </section>
+
+    <!-- Mentor prompt -->
+    <div class="card reveal" style="margin-top:44px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+      <span class="icon-chip teal" data-icon="brain" style="margin:0"></span>
+      <div style="flex:1;min-width:260px">
+        <p class="ai-tag" style="margin:0 0 6px"><span class="ai-dot"></span>AI Mentor</p>
+        <p style="margin:0;font-size:1.02rem">
+          Revenue is up 62% over five years and debt-to-equity has gone from 0.71× to 1.42×.
+          If the growth were funded entirely by borrowing, would you still describe the business as improving?
+        </p>
+      </div>
+      <button class="btn btn-secondary" type="button"
+              data-demo="The mentor conversation needs the AI service — a future backend.">Answer the mentor</button>
+    </div>
+
+    <p class="disclaimer" style="margin-top:44px">
+      Educational simulation only. Nova Energy, Helios Power and Meridian Utilities are fictional
+      companies with invented financial data. Nothing on this page constitutes financial advice.
+    </p>
+  </div>
+</main>
+
+<div data-footer></div>
+<script type="module" src="js/company.js"></script>
+</body>
+</html>

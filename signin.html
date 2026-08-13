@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In — InvestIQ</title>
+<meta name="description" content="Prototype sign-in screen. No authentication backend exists — the demo links go straight to the learner dashboard and admin panel.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-nav></div>
+
+<main id="main" class="page-shell">
+  <div class="container" style="max-width:520px">
+
+    <div class="card" style="padding:clamp(26px,5vw,40px)">
+      <div style="text-align:center;margin-bottom:26px">
+        <span class="icon-chip" data-icon="lock" style="margin-inline:auto"></span>
+        <h1 style="font-size:1.8rem;margin:6px 0 8px">Sign in to InvestIQ</h1>
+        <p style="color:var(--text-2);margin:0">
+          This prototype has no authentication backend. Pick a demo view to explore.
+        </p>
+      </div>
+
+      <div class="card" style="background:var(--surface-2);box-shadow:none;margin-bottom:22px">
+        <p style="margin:0;font-size:.88rem;color:var(--text-2)">
+          <strong>Nothing is submitted anywhere.</strong> The fields below are disabled on purpose —
+          a static prototype should never collect an email address or a password.
+        </p>
+      </div>
+
+      <form aria-labelledby="form-title" onsubmit="return false">
+        <h2 id="form-title" class="visually-hidden">Disabled sign-in form</h2>
+        <label for="email" style="display:block;font-weight:600;font-size:.9rem;margin-bottom:6px">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" disabled autocomplete="off"
+               style="width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);
+                      background:var(--surface-2);color:var(--text-3);margin-bottom:16px">
+
+        <label for="password" style="display:block;font-weight:600;font-size:.9rem;margin-bottom:6px">Password</label>
+        <input id="password" type="password" placeholder="Disabled in this prototype" disabled autocomplete="off"
+               style="width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);
+                      background:var(--surface-2);color:var(--text-3);margin-bottom:22px">
+
+        <button class="btn btn-primary" type="button" disabled aria-disabled="true"
+                style="width:100%;opacity:.5;cursor:not-allowed">Sign in (disabled)</button>
+      </form>
+
+      <div style="display:flex;align-items:center;gap:12px;margin:24px 0">
+        <span style="flex:1;height:1px;background:var(--border)"></span>
+        <span style="font-size:.8rem;color:var(--text-3);font-weight:600">OR EXPLORE AS</span>
+        <span style="flex:1;height:1px;background:var(--border)"></span>
+      </div>
+
+      <div style="display:grid;gap:12px">
+        <a class="btn btn-secondary" href="dashboard.html" style="width:100%">Demo learner — Alex</a>
+        <a class="btn btn-secondary" href="admin.html" style="width:100%">Demo administrator</a>
+        <a class="btn btn-ghost" href="profile.html" style="width:100%">New here? Start with the investor profile</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Educational prototype. No accounts, no passwords, no personal data — and no real money anywhere
+      on this platform.
+    </p>
+  </div>
+</main>
+
+<div data-footer></div>
+<script type="module">
+  import { boot, qsa, icon } from "./js/app.js";
+  boot();
+  qsa("[data-icon]").forEach((n) => (n.innerHTML = icon(n.dataset.icon, 22)));
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor Profile — InvestIQ</title>
+<meta name="description" content="Six questions about your goals, time horizon and comfort with risk. The result shapes your learning path. A simulated educational profile, not financial advice.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-nav></div>
+
+<main id="main" class="page-shell">
+  <div class="container onboard-shell">
+
+    <div class="section-head center" style="margin-bottom:30px">
+      <p class="eyebrow">Step 01 — Understand yourself</p>
+      <h1>Before you invest, understand yourself.</h1>
+      <p class="lead">
+        Six questions. There are no right answers and nothing is scored — this only decides
+        where your lessons start and what the AI mentor watches for.
+      </p>
+    </div>
+
+    <!-- Wizard -->
+    <div class="card" id="wizard" style="padding:clamp(22px,4vw,36px)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+        <p style="margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)"
+           id="stepCounter">Question 1 of 6</p>
+        <span class="badge">No account needed</span>
+      </div>
+      <div class="progress" style="margin-bottom:26px">
+        <div class="progress-fill" id="wizardProgress" style="width:17%"></div>
+      </div>
+
+      <div id="questions"></div>
+
+      <div class="wizard-controls">
+        <button class="btn btn-ghost" type="button" id="backBtn" disabled>Back</button>
+        <button class="btn btn-primary" type="button" id="nextBtn" disabled>Next</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="card profile-result" id="result" hidden style="padding:clamp(26px,5vw,44px);margin-top:4px">
+      <div class="result-badge" data-icon="target"></div>
+      <p class="eyebrow" style="margin-bottom:10px">Your investor profile</p>
+      <h2 style="font-size:clamp(2rem,4vw,2.7rem);margin-bottom:10px" id="resultTitle">Balanced Growth</h2>
+      <p class="lead" style="max-width:52ch;margin-inline:auto" id="resultSummary"></p>
+
+      <div class="result-traits" id="resultTraits"></div>
+
+      <div class="card" style="margin-top:26px;background:var(--surface-2);box-shadow:none;text-align:left">
+        <p class="ai-tag" style="margin:0 0 8px"><span class="ai-dot"></span>AI Mentor</p>
+        <p style="margin:0">
+          You said you want long-term growth and that a 10% drop would make you uneasy. Those two
+          answers pull in different directions. We'll start with a lesson on what volatility actually
+          costs a long-term investor — then ask you again.
+        </p>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+        <a class="btn btn-primary" href="learn.html">Start Level 1</a>
+        <a class="btn btn-secondary" href="dashboard.html">Go to my dashboard</a>
+        <button class="btn btn-ghost" type="button" id="retakeBtn">Retake</button>
+      </div>
+
+      <p class="disclaimer">
+        This is a simulated educational profile generated from six demo questions. It is not financial
+        advice, not a suitability assessment, and not a recommendation to buy or sell anything.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<div data-footer></div>
+<script type="module" src="js/profile.js"></script>
+</body>
+</html>

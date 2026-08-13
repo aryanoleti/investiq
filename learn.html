@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn — InvestIQ</title>
+<meta name="description" content="Seven structured levels from financial foundations to thinking like an investor. Interactive lessons with fictional companies and simulated markets.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-nav></div>
+
+<main id="main" class="page-shell">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Your investing journey</p>
+        <h1>Seven levels, in order</h1>
+        <p class="sub" style="max-width:62ch">
+          Each level unlocks the next. Lessons are short; every one ends with something you
+          apply to a fictional company or a simulated portfolio.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="dashboard.html">Continue where I left off</a>
+    </div>
+
+    <!-- Overall progress -->
+    <div class="card reveal" style="margin-bottom:26px">
+      <div class="grid-4" style="gap:24px;align-items:center">
+        <div>
+          <p class="kpi-label">Overall progress</p>
+          <p class="kpi-value"><span data-count="34">34</span>%</p>
+        </div>
+        <div>
+          <p class="kpi-label">Lessons completed</p>
+          <p class="kpi-value"><span data-count="14">14</span> / 41</p>
+        </div>
+        <div>
+          <p class="kpi-label">Current level</p>
+          <p class="kpi-value" style="font-size:1.15rem">Level 3 — Reading the Numbers</p>
+        </div>
+        <div>
+          <p class="kpi-label">Learning streak</p>
+          <p class="kpi-value"><span data-count="12">12</span> days</p>
+        </div>
+      </div>
+      <div class="progress" style="margin-top:18px"><div class="progress-fill" data-progress="34"></div></div>
+    </div>
+
+    <!-- Continue card -->
+    <div class="card reveal" style="margin-bottom:34px;background:var(--primary-soft);border-color:var(--border-strong);
+                display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+      <span class="icon-chip" data-icon="play" style="margin:0;background:var(--primary);color:#fff"></span>
+      <div style="flex:1;min-width:240px">
+        <p style="margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
+          Continue learning
+        </p>
+        <h2 style="margin:2px 0 8px;font-size:1.35rem">Understanding P/E Ratios</h2>
+        <div class="progress" style="max-width:400px"><div class="progress-fill" data-progress="72"></div></div>
+        <p style="margin:6px 0 0;font-size:.85rem;color:var(--text-2)">72% complete · about 3 minutes left</p>
+      </div>
+      <button class="btn btn-primary" type="button"
+              data-demo="Lesson player is not part of this static prototype.">Continue</button>
+    </div>
+
+    <!-- Levels accordion -->
+    <h2 class="reveal" style="margin-bottom:16px">All levels</h2>
+    <div id="levelList" class="pathway" style="max-width:none"></div>
+
+    <!-- Glossary -->
+    <section style="padding:56px 0 0" aria-labelledby="glossary-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Reference</p>
+        <h2 id="glossary-title">Plain-language glossary</h2>
+        <p class="lead">Every term the platform uses, defined without using three more terms you don't know yet.</p>
+      </div>
+      <div class="grid-2" id="glossaryList"></div>
+    </section>
+
+    <p class="disclaimer" style="margin-top:44px">
+      Educational simulation only. All companies and figures used in lessons are fictional.
+      Nothing on this platform constitutes financial advice.
+    </p>
+  </div>
+</main>
+
+<div data-footer></div>
+<script type="module" src="js/learn.js"></script>
+</body>
+</html>

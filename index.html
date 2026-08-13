@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvestIQ — Learn to Invest. Think Like an Investor.</title>
+<meta name="description" content="An investing education platform: structured lessons, fictional company analysis, a virtual portfolio, simulated market events, and an AI mentor that challenges your reasoning. Educational simulation only.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'>IQ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-nav></div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow reveal">Investing education · Simulated, never real money</p>
+        <h1 id="hero-title" class="reveal reveal-d1">
+          Learn to Invest.<br><span class="grad-text">Think Like an Investor.</span>
+        </h1>
+        <p class="lead reveal reveal-d2" style="max-width:56ch">
+          Master investing step by step through interactive lessons, virtual portfolios,
+          realistic market simulations, and an AI mentor that challenges the reasoning
+          behind your decisions.
+        </p>
+        <div class="hero-ctas reveal reveal-d3">
+          <a class="btn btn-primary" href="learn.html">Start Learning</a>
+          <a class="btn btn-secondary" href="simulator.html">Explore the Simulator</a>
+        </div>
+        <p class="hero-note reveal reveal-d4">
+          <span class="badge">No real money</span>
+          <span>Fictional companies · Simulated markets · Free to explore</span>
+        </p>
+      </div>
+
+      <!-- Animated mock dashboard -->
+      <div class="hero-visual reveal reveal-d2">
+        <div class="mock-dash">
+          <div class="mock-dash-head">
+            <div>
+              <p style="margin:0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
+                Virtual portfolio
+              </p>
+              <p style="margin:2px 0 0;font-size:1.75rem;font-weight:800;letter-spacing:-.02em"
+                 data-count="1068000" data-prefix="₹">₹10,68,000</p>
+              <p style="margin:2px 0 0"><span class="delta up">6.8%</span>
+                <span style="color:var(--text-3);font-size:.85rem">simulated, 12 months</span></p>
+            </div>
+            <span class="badge primary">Level 3</span>
+          </div>
+
+          <div id="heroChart" class="chart-box" style="margin-top:6px"></div>
+
+          <div class="mock-kpis">
+            <div class="mock-kpi">
+              <p class="k-label">Risk</p><p class="k-value">Moderate</p>
+            </div>
+            <div class="mock-kpi">
+              <p class="k-label">Diversification</p><p class="k-value">78/100</p>
+            </div>
+            <div class="mock-kpi">
+              <p class="k-label">Skill score</p><p class="k-value">82/100</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-alloc" aria-hidden="true">
+          <p style="margin:0 0 8px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)">
+            Allocation
+          </p>
+          <div id="heroAlloc"></div>
+          <p style="margin:8px 0 0;font-size:.78rem;color:var(--text-2)">4 holdings · 25% cash</p>
+        </div>
+
+        <div class="float-card float-ai">
+          <p class="ai-tag" style="margin:0 0 6px"><span class="ai-dot"></span>AI Mentor</p>
+          <p style="margin:0;font-size:.9rem;line-height:1.45">
+            "Why did you allocate 35% of your portfolio to this company?"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS BAR ============ -->
+  <section class="stats-bar" aria-label="Platform at a glance">
+    <div class="container">
+      <div class="stats-bar-inner reveal">
+        <div class="stat-cell"><p class="num" data-count="7">7</p><p class="lbl">Structured levels</p></div>
+        <div class="stat-cell"><p class="num" data-count="80" data-suffix="+">80+</p><p class="lbl">Interactive lessons</p></div>
+        <div class="stat-cell"><p class="num" data-count="12">12</p><p class="lbl">Fictional companies</p></div>
+        <div class="stat-cell"><p class="num">₹0</p><p class="lbl">Real money at risk</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section id="problem" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">The problem</p>
+        <h2 id="problem-title">Investing is easy to start.<br>Understanding it is harder.</h2>
+        <p class="lead">
+          Opening an account takes minutes. Knowing what you are actually buying — and why —
+          takes structure, practice and honest feedback. Most beginners never get any of the three.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card hoverable reveal">
+          <span class="icon-chip" data-icon="fog"></span>
+          <h3>Terminology that hides meaning</h3>
+          <p style="color:var(--text-2);margin:0">
+            P/E, EBITDA, free cash flow, dilution. The words are a wall between a beginner
+            and an ordinary business question: is this company doing well?
+          </p>
+        </article>
+        <article class="card hoverable reveal reveal-d1">
+          <span class="icon-chip teal" data-icon="chart"></span>
+          <h3>Charts without context</h3>
+          <p style="color:var(--text-2);margin:0">
+            A line going up is not an argument. Without knowing what drives the number,
+            a graph is decoration — and a dangerous one.
+          </p>
+        </article>
+        <article class="card hoverable reveal reveal-d2">
+          <span class="icon-chip mint" data-icon="layers"></span>
+          <h3>Information overload</h3>
+          <p style="color:var(--text-2);margin:0">
+            Endless news, tips and opinions, all urgent, most contradictory. Beginners
+            end up following confidence rather than evidence.
+          </p>
+        </article>
+        <article class="card hoverable reveal reveal-d3">
+          <span class="icon-chip" data-icon="heart"></span>
+          <h3>Nowhere safe to be wrong</h3>
+          <p style="color:var(--text-2);margin:0">
+            The only place most people practise is with real savings, where fear and
+            excitement do the deciding. Mistakes cost money instead of teaching.
+          </p>
+        </article>
+      </div>
+
+      <div class="card reveal" style="margin-top:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--surface-2)">
+        <span class="icon-chip" data-icon="compass" style="margin:0"></span>
+        <p style="margin:0;flex:1;min-width:260px;font-size:1.05rem">
+          <strong>InvestIQ is a structured learning system, not a trading app.</strong>
+          You learn the concept, apply it to a fictional company, act on it in a simulated
+          portfolio, and then defend the decision to an AI mentor.
+        </p>
+        <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how-it-works" style="background:var(--surface-2)" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Five stages, in order</h2>
+        <p class="lead">Each stage feeds the next. You never simulate before you can analyze,
+          and you never analyze before you know what the numbers mean.</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;padding:0;margin:0">
+        <li class="step reveal">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Understand Yourself</h3>
+            <p>Discover goals, time horizon, risk preferences and investing knowledge.</p>
+          </div>
+        </li>
+        <li class="step reveal reveal-d1">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Learn</h3>
+            <p>Understand stocks, financial statements, ratios, charts and market concepts.</p>
+          </div>
+        </li>
+        <li class="step reveal reveal-d2">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Analyze</h3>
+            <p>Study fictional companies and evaluate their financial information.</p>
+          </div>
+        </li>
+        <li class="step reveal reveal-d3">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Simulate</h3>
+            <p>Build a virtual portfolio and experience a changing simulated market.</p>
+          </div>
+        </li>
+        <li class="step reveal reveal-d4">
+          <div class="step-num">05</div>
+          <div>
+            <h3>Reflect</h3>
+            <p>An AI mentor analyzes your decisions and challenges your reasoning.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LEARNING PATHWAY ============ -->
+  <section id="pathway" aria-labelledby="pathway-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">The curriculum</p>
+        <h2 id="pathway-title">Your Investing Journey</h2>
+        <p class="lead">Seven levels that build on each other. Levels unlock as you finish the one before —
+          so nothing arrives before you have the vocabulary for it.</p>
+      </div>
+
+      <div class="pathway-progress reveal">
+        <div class="pathway-progress-row">
+          <span>Demo learner progress</span><span>2 of 7 levels complete · Level 3 in progress</span>
+        </div>
+        <div class="progress"><div class="progress-fill" data-progress="34"></div></div>
+      </div>
+
+      <div class="pathway" id="pathwayList"></div>
+
+      <p style="text-align:center;margin-top:30px">
+        <a class="btn btn-primary" href="learn.html">Open the full pathway</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ AI MENTOR ============ -->
+  <section id="mentor" style="background:var(--surface-2)" aria-labelledby="mentor-title">
+    <div class="container">
+      <div class="section-head reveal" style="max-width:640px">
+        <p class="eyebrow"><span class="ai-dot" style="background:var(--primary-ink)"></span> AI mentor</p>
+        <h2 id="mentor-title">An AI that doesn't just give you answers.</h2>
+        <p class="lead" style="font-size:1.35rem;color:var(--primary-ink);font-weight:600">It asks you why.</p>
+        <p class="lead">
+          After every decision in the simulator, the mentor works backwards through your reasoning —
+          Socratically, one question at a time — until you either strengthen the argument or notice
+          what it was missing.
+        </p>
+      </div>
+
+      <div class="mentor-wrap">
+        <div class="chat" id="mentorChat" aria-live="polite">
+          <div class="chat-head">
+            <span class="icon-chip teal" style="width:38px;height:38px;border-radius:11px;margin:0" data-icon="brain"></span>
+            <div>
+              <p style="margin:0;font-weight:700;font-size:.95rem">AI Mentor</p>
+              <p style="margin:0;font-size:.78rem;color:var(--text-3)">Reviewing your last allocation</p>
+            </div>
+            <span class="badge primary" style="margin-left:auto">Demo</span>
+          </div>
+          <!-- bubbles injected by landing.js -->
+        </div>
+
+        <div class="card reasoning-panel reveal">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px">
+            <h3 style="margin:0">Reasoning Analysis</h3>
+            <span class="badge">Simulated values</span>
+          </div>
+          <div id="reasoningMetrics"></div>
+          <p style="font-size:.82rem;color:var(--text-3);margin:6px 0 0">
+            These are demo scores from a fictional learner profile, shown to illustrate what the
+            mentor measures. They are not a rating of any real person's ability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIRTUAL PORTFOLIO ============ -->
+  <section id="portfolio" aria-labelledby="portfolio-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Virtual portfolio</p>
+        <h2 id="portfolio-title">Practise with ₹10,00,000 that isn't real</h2>
+        <p class="lead">
+          Every learner starts with the same simulated capital and the same fictional market.
+          What differs is the reasoning — and that is what gets scored.
+        </p>
+      </div>
+
+      <div class="kpi-grid reveal">
+        <div class="card kpi">
+          <p class="kpi-label">Portfolio value</p>
+          <p class="kpi-value" data-count="1068000" data-prefix="₹">₹10,68,000</p>
+          <p class="kpi-sub">Started at ₹10,00,000</p>
+        </div>
+        <div class="card kpi">
+          <p class="kpi-label">Return</p>
+          <p class="kpi-value delta up" style="font-size:1.55rem">6.8%</p>
+          <p class="kpi-sub">Simulated, 12 months</p>
+        </div>
+        <div class="card kpi">
+          <p class="kpi-label">Risk score</p>
+          <p class="kpi-value">Moderate</p>
+          <p class="kpi-sub">Matches stated profile</p>
+        </div>
+        <div class="card kpi">
+          <p class="kpi-label">Diversification</p>
+          <p class="kpi-value"><span data-count="78">78</span>/100</p>
+          <p class="kpi-sub">Concentrated in energy</p>
+        </div>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px">
+            <h3 style="margin:0">Simulated portfolio value</h3>
+            <span class="badge">Last 12 months</span>
+          </div>
+          <div id="portfolioChart" class="chart-box"></div>
+        </div>
+
+        <div class="card reveal reveal-d1">
+          <h3>Allocation</h3>
+          <div id="allocDonut" class="chart-box"></div>
+          <div class="legend" id="allocLegend"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card reveal">
+          <h3>Holdings</h3>
+          <p style="color:var(--text-3);font-size:.85rem;margin-top:-6px">All companies below are fictional.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Fictional holdings with allocation and simulated performance</caption>
+              <thead>
+                <tr><th scope="col">Company</th><th scope="col" class="num">Allocation</th><th scope="col" class="num">Performance</th></tr>
+              </thead>
+              <tbody id="holdingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card reveal reveal-d1">
+          <h3>Portfolio activity</h3>
+          <p style="color:var(--text-3);font-size:.85rem;margin-top:-6px">Simulated decisions from the demo learner.</p>
+          <div id="activityList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARKET EVENTS ============ -->
+  <section id="events" style="background:var(--surface-2)" aria-labelledby="events-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Market simulation</p>
+        <h2 id="events-title">The market changes while you hold</h2>
+        <p class="lead">
+          The simulation delivers events on its own schedule — earnings, shocks, regulation.
+          You choose a response, and the mentor asks what evidence you used.
+        </p>
+      </div>
+      <div class="grid-2" id="eventCards"></div>
+      <p style="text-align:center;margin-top:28px">
+        <a class="btn btn-secondary" href="simulator.html">Open the simulator</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ INVESTOR PROFILE + ANALYSIS TEASER ============ -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Before you invest</p>
+        <h2 id="about-title">Understand yourself, then the companies</h2>
+        <p class="lead">Two things happen before any simulated money moves: you find out what kind of
+          investor you are, and you learn to read a company's numbers without help.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card hoverable reveal" style="display:flex;flex-direction:column;gap:14px">
+          <span class="icon-chip" data-icon="target"></span>
+          <h3 style="margin:0">Investor profile</h3>
+          <p style="color:var(--text-2);margin:0">
+            Six questions on goals, horizon, volatility comfort, risk appetite and existing
+            knowledge. The result shapes which lessons you see first and what the mentor
+            watches for.
+          </p>
+          <div class="card" style="background:var(--surface-2);box-shadow:none">
+            <p style="margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
+              Example result
+            </p>
+            <p style="margin:4px 0 10px;font-size:1.3rem;font-weight:800">Balanced Growth</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="badge">Risk: Moderate</span>
+              <span class="badge">Horizon: Long-term</span>
+              <span class="badge">Knowledge: Beginner</span>
+            </div>
+          </div>
+          <a class="btn btn-secondary" href="profile.html" style="align-self:flex-start;margin-top:auto">
+            Take the profile
+          </a>
+        </article>
+
+        <article class="card hoverable reveal reveal-d1" style="display:flex;flex-direction:column;gap:14px">
+          <span class="icon-chip teal" data-icon="flask"></span>
+          <h3 style="margin:0">Company analysis</h3>
+          <p style="color:var(--text-2);margin:0">
+            Fictional companies with complete, deliberately imperfect financials. Nova Energy grows
+            revenue every year — and quietly doubles its debt. Learning to spot that is the point.
+          </p>
+          <div class="card" style="background:var(--surface-2);box-shadow:none">
+            <p style="margin:0 0 10px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700">
+              Nova Energy · fictional
+            </p>
+            <div id="teaserChart" class="chart-box"></div>
+            <p style="margin:8px 0 0;font-size:.82rem;color:var(--text-2)">Revenue FY21–FY25 (₹ Cr)</p>
+          </div>
+          <a class="btn btn-secondary" href="company.html" style="align-self:flex-start;margin-top:auto">
+            Analyze a company
+          </a>
+        </article>
+      </div>
+
+      <div class="card reveal" style="margin-top:26px;text-align:center;background:var(--primary-soft);border-color:var(--border-strong)">
+        <h3 style="margin:0 0 6px">Our educational principle</h3>
+        <p style="margin:0;font-size:1.15rem;font-weight:600;max-width:640px;margin-inline:auto">
+          "We don't tell you what to invest in. We teach you how to think about investing."
+        </p>
+        <p style="margin:10px 0 0;color:var(--text-2);font-size:.92rem;max-width:620px;margin-inline:auto">
+          The simulator rewards reasoning and risk awareness — never simply taking the largest
+          risk. No lesson, chart or mentor message on this platform will ever tell you that
+          something will make you money.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2 id="cta-title">Your first investment shouldn't be real money.</h2>
+        <p style="font-size:1.1rem">
+          Learn. Practice. Make mistakes. Understand why. Then become a better investor.
+        </p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+          <a class="btn btn-primary" href="profile.html">Start Your Learning Journey</a>
+          <a class="btn btn-secondary" href="dashboard.html">Explore the Platform</a>
+        </div>
+        <p class="disclaimer">
+          Educational simulation only. No real money is involved. Nothing on this platform
+          constitutes financial advice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div data-footer></div>
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>
